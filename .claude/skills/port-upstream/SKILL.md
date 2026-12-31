@@ -32,6 +32,8 @@ git merge --no-ff <target>
 `src/` should never conflict. If it does, someone edited it here: take upstream's version and move the local change
 into `winui/`.
 
+The root `README.md` starts with a note about this fork. If it conflicts, keep the note and take upstream's text below it.
+
 ## 3. Port
 
 For each file under **PORT BY HAND**, read `git diff <base> <target> -- <file>` and the commit message, then make the

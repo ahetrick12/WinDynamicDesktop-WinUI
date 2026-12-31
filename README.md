@@ -1,3 +1,8 @@
+> [!NOTE]
+> **This is an unofficial fork of [WinDynamicDesktop](https://github.com/t1m0thyj/WinDynamicDesktop) with the interface rebuilt in WinUI 3.**
+> See [winui/README.md](winui/README.md) for how it works and how to build it. There are no downloads for this version yet.
+> Everything below is the original README, and its download links are for the original app.
+
 <p align="center">
 <img src="https://github.com/t1m0thyj/WinDynamicDesktop/blob/main/uwp/Images/Square44x44Logo.scale-200.png?raw=true">
 <br/>
