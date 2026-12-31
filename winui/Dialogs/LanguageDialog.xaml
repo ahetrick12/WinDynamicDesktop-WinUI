@@ -1,0 +1,21 @@
+<h:FluentWindow
+    x:Class="WinDynamicDesktop.LanguageDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:h="using:WinDynamicDesktop.Hosting"
+    xmlns:local="using:WinDynamicDesktop"
+    Title="{h:Tr Text='Select Language'}">
+    <StackPanel x:Name="root" Padding="24" Spacing="12">
+        <TextBlock x:Name="label1" TextWrapping="Wrap"
+                   Text="{h:Tr Text='Select the language to use in WinDynamicDesktop:'}" />
+        <ComboBox x:Name="comboBox1" HorizontalAlignment="Stretch"
+                  AutomationProperties.LabeledBy="{x:Bind label1}" />
+        <HyperlinkButton x:Name="linkLabel1" Padding="0" Content="{h:Tr Text='Add a language'}"
+                         NavigateUri="https://poeditor.com/join/project/DEgfVpyuiK" />
+        <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Spacing="8">
+            <Button x:Name="okButton" MinWidth="96" Click="okButton_Click" Content="{h:Tr Text='OK'}"
+                    Style="{StaticResource AccentButtonStyle}" />
+            <Button x:Name="cancelButton" MinWidth="96" Click="cancelButton_Click" Content="{h:Tr Text='Cancel'}" />
+        </StackPanel>
+    </StackPanel>
+</h:FluentWindow>

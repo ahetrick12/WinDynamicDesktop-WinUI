@@ -1,0 +1,23 @@
+<h:FluentWindow
+    x:Class="WinDynamicDesktop.AboutDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:h="using:WinDynamicDesktop.Hosting"
+    xmlns:local="using:WinDynamicDesktop"
+    Title="{h:Tr Text='About WinDynamicDesktop'}">
+    <StackPanel x:Name="root" Padding="24" Spacing="4">
+        <Image Width="64" Height="64" Margin="0,0,0,8" Source="ms-appx:///WinDynamicDesktop.ico" />
+        <TextBlock x:Name="versionText" HorizontalAlignment="Center" Style="{ThemeResource SubtitleTextBlockStyle}" />
+        <TextBlock HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
+                   Text="{h:Tr Text='Port of macOS Mojave Dynamic Desktop feature to Windows'}" />
+        <TextBlock x:Name="copyrightText" HorizontalAlignment="Center"
+                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+        <HyperlinkButton HorizontalAlignment="Center" Content="https://windd.info" NavigateUri="https://windd.info" />
+        <TextBlock x:Name="donateText" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" />
+        <TextBlock Margin="0,16,0,0" HorizontalAlignment="Center" Style="{ThemeResource BodyStrongTextBlockStyle}"
+                   Text="{h:Tr Text='Thanks to:'}" />
+        <TextBlock x:Name="thanksText" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" />
+        <Button x:Name="closeButton" MinWidth="96" Margin="0,20,0,0" HorizontalAlignment="Center"
+                Click="closeButton_Click" Content="{h:Tr Text='Close'}" />
+    </StackPanel>
+</h:FluentWindow>

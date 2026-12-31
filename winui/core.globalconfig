@@ -1,0 +1,4 @@
+is_global = true
+
+# Upstream sets this in src/.editorconfig, which doesn't reach linked files' generated code
+propertychanged.first_letter_capitalization = lower_case

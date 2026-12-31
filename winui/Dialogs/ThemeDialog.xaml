@@ -1,0 +1,86 @@
+<h:FluentWindow
+    x:Class="WinDynamicDesktop.ThemeDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:WinDynamicDesktop.Controls"
+    xmlns:h="using:WinDynamicDesktop.Hosting"
+    Title="{h:Tr Text='Select Theme'}">
+    <Grid x:Name="root">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="460" />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+
+        <TitleBar x:Name="titleBar" Grid.ColumnSpan="2" Title="{h:Tr Text='Select Theme'}">
+            <TitleBar.IconSource>
+                <ImageIconSource ImageSource="ms-appx:///WinDynamicDesktop.ico" />
+            </TitleBar.IconSource>
+        </TitleBar>
+
+        <Grid Grid.Row="1" Padding="16,8,0,0" RowSpacing="8">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <ComboBox x:Name="displayComboBox" Margin="0,0,16,0" HorizontalAlignment="Stretch"
+                      SelectionChanged="displayComboBox_SelectionChanged" />
+            <AutoSuggestBox x:Name="searchBox" Grid.Row="1" Margin="0,0,16,0" QueryIcon="Find"
+                            TextChanged="searchBox_TextChanged" />
+            <GridView x:Name="themeList" Grid.Row="2" Padding="0,0,12,8" AllowDrop="True"
+                      ContextRequested="themeList_ContextRequested" DragOver="themeList_DragOver"
+                      Drop="themeList_Drop" SelectionChanged="themeList_SelectionChanged" SelectionMode="Single">
+                <GridView.ItemTemplate>
+                    <DataTemplate x:DataType="c:ThemeItem">
+                        <Grid Width="196" Padding="6" RowSpacing="6" AutomationProperties.Name="{x:Bind Name}">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="104" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Border Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                                    CornerRadius="{StaticResource ControlCornerRadius}">
+                                <Image Source="{x:Bind Thumbnail, Mode=OneWay}" Stretch="UniformToFill" />
+                            </Border>
+                            <Border Width="22" Height="22" Margin="6" HorizontalAlignment="Right"
+                                    VerticalAlignment="Top" Background="{ThemeResource AccentFillColorDefaultBrush}"
+                                    CornerRadius="11" Visibility="{x:Bind AppliedVisibility, Mode=OneWay}">
+                                <FontIcon FontSize="12" Glyph="&#xE73E;"
+                                          Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}" />
+                            </Border>
+                            <TextBlock Grid.Row="1" HorizontalAlignment="Center"
+                                       FontWeight="{x:Bind LabelWeight, Mode=OneWay}"
+                                       Text="{x:Bind Label, Mode=OneWay}" TextTrimming="CharacterEllipsis" />
+                        </Grid>
+                    </DataTemplate>
+                </GridView.ItemTemplate>
+            </GridView>
+        </Grid>
+
+        <c:ThemePreview x:Name="preview" Grid.Row="1" Grid.Column="1" Margin="4,8,16,0"
+                        DownloadRequested="preview_DownloadRequested" />
+
+        <StackPanel Grid.Row="2" Margin="16,12" Orientation="Horizontal" Spacing="8">
+            <Button x:Name="importButton" Click="importButton_Click" Content="{h:Tr Text='Import from file...'}" />
+            <HyperlinkButton x:Name="themeLinkLabel" Content="{h:Tr Text='Get more themes online'}"
+                             NavigateUri="https://windd.info/themes/" />
+        </StackPanel>
+        <Grid Grid.Row="2" Grid.Column="1" Margin="4,12,16,12">
+            <DropDownButton x:Name="advancedButton">
+                <DropDownButton.Flyout>
+                    <MenuFlyout x:Name="advancedMenu" Opening="advancedMenu_Opening" Placement="TopEdgeAlignedLeft" />
+                </DropDownButton.Flyout>
+            </DropDownButton>
+            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Spacing="8">
+                <Button x:Name="applyButton" MinWidth="120" Click="applyButton_Click" Content="{h:Tr Text='Apply'}"
+                        Style="{StaticResource AccentButtonStyle}" />
+                <Button x:Name="closeButton" MinWidth="120" Click="closeButton_Click"
+                        Content="{h:Tr Text='Close'}" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</h:FluentWindow>

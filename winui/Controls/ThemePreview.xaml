@@ -1,0 +1,66 @@
+<UserControl
+    x:Class="WinDynamicDesktop.Controls.ThemePreview"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:h="using:WinDynamicDesktop.Hosting"
+    PointerEntered="OnPointerEntered"
+    PointerExited="OnPointerExited">
+    <UserControl.Resources>
+        <!-- The overlay sits on top of photos, so it looks the same in light and dark mode -->
+        <SolidColorBrush x:Key="OverlayBrush" Opacity="0.55" Color="Black" />
+        <Style x:Key="OverlayStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource OverlayBrush}" />
+            <Setter Property="CornerRadius" Value="{StaticResource ControlCornerRadius}" />
+            <Setter Property="Padding" Value="12,8" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid RequestedTheme="Dark" Background="#202020" CornerRadius="{StaticResource OverlayCornerRadius}">
+        <Image x:Name="backImage" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        <Image x:Name="frontImage" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" />
+
+        <Grid x:Name="controls" Padding="16">
+            <Border x:Name="titleBox" HorizontalAlignment="Left" VerticalAlignment="Top"
+                    Style="{StaticResource OverlayStyle}">
+                <StackPanel>
+                    <TextBlock x:Name="titleText" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <TextBlock x:Name="previewText" />
+                </StackPanel>
+            </Border>
+
+            <Button x:Name="playButton" Width="40" Height="40" Padding="0" HorizontalAlignment="Right"
+                    VerticalAlignment="Top" Background="{StaticResource OverlayBrush}" Click="OnPlayClick"
+                    AutomationProperties.Name="Play or pause">
+                <FontIcon x:Name="playIcon" FontSize="14" Glyph="&#xE769;" />
+            </Button>
+
+            <Button x:Name="previousButton" Width="40" Height="56" Padding="0" HorizontalAlignment="Left"
+                    VerticalAlignment="Center" Background="{StaticResource OverlayBrush}" Click="OnPreviousClick"
+                    AutomationProperties.Name="Previous image">
+                <FontIcon FontSize="14" Glyph="&#xE76B;" />
+            </Button>
+            <Button x:Name="nextButton" Width="40" Height="56" Padding="0" HorizontalAlignment="Right"
+                    VerticalAlignment="Center" Background="{StaticResource OverlayBrush}" Click="OnNextClick"
+                    AutomationProperties.Name="Next image">
+                <FontIcon FontSize="14" Glyph="&#xE76C;" />
+            </Button>
+
+            <PipsPager x:Name="pager" HorizontalAlignment="Center" VerticalAlignment="Bottom" MaxVisiblePips="16"
+                       SelectedIndexChanged="OnPagerIndexChanged" />
+            <Button x:Name="downloadButton" HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                    Click="OnDownloadClick" Style="{StaticResource AccentButtonStyle}">
+                <TextBlock x:Name="downloadText" TextWrapping="Wrap"
+                           Text="{h:Tr Text='Theme is not downloaded. Click here to download and enable full preview.'}" />
+            </Button>
+        </Grid>
+
+        <Border x:Name="sizeBox" Margin="16" HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                Style="{StaticResource OverlayStyle}">
+            <TextBlock x:Name="sizeText" />
+        </Border>
+        <Border x:Name="authorBox" Margin="16" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                Style="{StaticResource OverlayStyle}">
+            <TextBlock x:Name="authorText" />
+        </Border>
+    </Grid>
+</UserControl>

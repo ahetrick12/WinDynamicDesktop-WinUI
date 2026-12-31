@@ -1,0 +1,129 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    WinUI 3 front end for WinDynamicDesktop.
+
+    The core is compiled straight from ..\src, which is kept as upstream ships it. Only the files listed under
+    "Replaced by WinUI" are left out; this folder provides types with the same names and members for them.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <Platforms>x64;ARM64;x86</Platforms>
+    <Platform Condition="'$(Platform)' == '' or '$(Platform)' == 'AnyCPU'">x64</Platform>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-$(Platform.ToLowerInvariant())</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <RootNamespace>WinDynamicDesktop</RootNamespace>
+    <AssemblyName>WinDynamicDesktop</AssemblyName>
+    <Product>WinDynamicDesktop</Product>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <ApplicationIcon>..\src\resources\WinDynamicDesktop.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+  </PropertyGroup>
+
+  <!-- Version and copyright always follow upstream -->
+  <PropertyGroup>
+    <UpstreamProject>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)..\src\WinDynamicDesktop.csproj'))</UpstreamProject>
+    <Version>$([System.Text.RegularExpressions.Regex]::Match($(UpstreamProject), '(?&lt;=&lt;Version&gt;)[^&lt;]+').Value)</Version>
+    <Copyright>$([System.Text.RegularExpressions.Regex]::Match($(UpstreamProject), '(?&lt;=&lt;Copyright&gt;)[^&lt;]+').Value)</Copyright>
+    <UpstreamProject></UpstreamProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\src\**\*.cs" LinkBase="Core"
+             Exclude="..\src\bin\**;..\src\obj\**" />
+  </ItemGroup>
+
+  <!-- Replaced by WinUI: the port-upstream skill reads this list, so keep one file per line -->
+  <ItemGroup>
+    <Compile Remove="..\src\Program.cs" />
+    <Compile Remove="..\src\MessageDialog.cs" />
+    <Compile Remove="..\src\UpdateChecker.cs" />
+    <Compile Remove="..\src\AboutDialog.cs" />
+    <Compile Remove="..\src\AboutDialog.Designer.cs" />
+    <Compile Remove="..\src\DownloadDialog.cs" />
+    <Compile Remove="..\src\DownloadDialog.Designer.cs" />
+    <Compile Remove="..\src\ImportDialog.cs" />
+    <Compile Remove="..\src\ImportDialog.Designer.cs" />
+    <Compile Remove="..\src\LanguageDialog.cs" />
+    <Compile Remove="..\src\LanguageDialog.Designer.cs" />
+    <Compile Remove="..\src\ScheduleDialog.cs" />
+    <Compile Remove="..\src\ScheduleDialog.Designer.cs" />
+    <Compile Remove="..\src\ThemeDialog.cs" />
+    <Compile Remove="..\src\ThemeDialog.Designer.cs" />
+    <Compile Remove="..\src\Skia\ImageCache.cs" />
+    <Compile Remove="..\src\Skia\ThemePreviewer.cs" />
+    <Compile Remove="..\src\Skia\ThemePreviewerViewModel.cs" />
+    <Compile Remove="..\src\Skia\ThemePreviewRenderer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\src\Properties\Resources.resx" Link="Core\Properties\Resources.resx"
+                      LogicalName="WinDynamicDesktop.Properties.Resources.resources" />
+    <EmbeddedResource Include="..\src\locale\*.mo" Link="Core\locale\%(Filename)%(Extension)"
+                      LogicalName="WinDynamicDesktop.locale.%(Filename)%(Extension)" WithCulture="false" />
+    <EmbeddedResource Include="..\src\resources\images\*.jpg" Link="Core\images\%(Filename)%(Extension)"
+                      LogicalName="WinDynamicDesktop.resources.images.%(Filename)%(Extension)" />
+    <Content Include="..\src\resources\WinDynamicDesktop.ico" Link="WinDynamicDesktop.ico"
+             CopyToOutputDirectory="PreserveNewest" />
+    <GlobalAnalyzerConfigFiles Include="core.globalconfig" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The core uses WinForms. UseWindowsForms would also bring in the WPF compiler, which fails on WinUI's XAML. -->
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WindowsForms" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
+  </ItemGroup>
+
+  <!-- Same packages and versions as ..\src\WinDynamicDesktop.csproj (check-upstream.ps1 reports differences) -->
+  <ItemGroup>
+    <PackageReference Include="bloomtom.HttpProgress" Version="2.3.2" />
+    <PackageReference Include="DesktopBridge.Helpers" Version="1.2.2" />
+    <PackageReference Include="GeoTimeZone" Version="7.0.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="NGettext" Version="0.6.7" />
+    <PackageReference Include="PropertyChanged.SourceGenerator" Version="1.1.2">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="RestSharp" Version="114.1.0" />
+    <PackageReference Include="SkiaSharp" Version="4.159.0" />
+    <PackageReference Include="SkiaSharp.Views.WindowsForms" Version="4.159.0" />
+    <PackageReference Include="SunCalcNet" Version="3.0.1" />
+    <PackageReference Include="TimeZoneConverter" Version="8.0.1" />
+    <PackageReference Include="WindowsDisplayAPI" Version="1.3.0.13" />
+  </ItemGroup>
+
+  <!--
+    Debug builds use their own single-instance name, so they can run next to an installed copy. The name is hardcoded
+    in the core, so compile a patched copy of that file instead of changing it.
+  -->
+  <Target Name="PatchInstanceName" BeforeTargets="PrepareForBuild" Condition="'$(Configuration)' == 'Debug'">
+    <PropertyGroup>
+      <DevIpcManager>$(IntermediateOutputPath)IpcManager.dev.cs</DevIpcManager>
+      <DevIpcManagerText>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)..\src\IpcManager.cs').Replace('"WinDynamicDesktop"', '"WinDynamicDesktop.Dev"'))</DevIpcManagerText>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(DevIpcManager)" Lines="$([MSBuild]::Escape($(DevIpcManagerText)))" Overwrite="true"
+                      WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <Compile Remove="..\src\IpcManager.cs" />
+      <Compile Include="$(DevIpcManager)" />
+    </ItemGroup>
+  </Target>
+
+  <!-- SkiaSharp ships almost 100 MB of debug symbols -->
+  <Target Name="RemoveNativeSymbols" AfterTargets="ResolvePackageAssets">
+    <ItemGroup>
+      <NativeCopyLocalItems Remove="@(NativeCopyLocalItems)" Condition="'%(Extension)' == '.pdb'" />
+      <RuntimeTargetsCopyLocalItems Remove="@(RuntimeTargetsCopyLocalItems)" Condition="'%(Extension)' == '.pdb'" />
+    </ItemGroup>
+  </Target>
+
+  <!-- Upstream embeds .env as a resource, so a fresh clone needs one to build -->
+  <Target Name="EnsureDotEnv" BeforeTargets="PrepareForBuild" Condition="!Exists('..\.env')">
+    <Copy SourceFiles="..\.env.example" DestinationFiles="..\.env" />
+  </Target>
+</Project>
